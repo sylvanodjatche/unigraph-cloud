@@ -87,11 +87,17 @@ function setupSidebarSearch() {
     });
 }
 
+
 // ─────────────────────────────────────────────
 //  Sidebar toggle (mobile)
 // ─────────────────────────────────────────────
 function toggleSidebar() {
     document.getElementById('sidebar').classList.toggle('open');
+}
+
+
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
 }
 
 // ─────────────────────────────────────────────
@@ -450,3 +456,4 @@ document.addEventListener('DOMContentLoaded', () => {
     checkAdminAndShowFloatingButton();   // ← nouveau
     setupSidebarSearch();
 });
+

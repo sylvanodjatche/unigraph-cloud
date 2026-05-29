@@ -159,30 +159,28 @@ async function loadClusterInfo() {
 
         // Mode cloud (Neo4j Aura)
         if (data.status === 'cloud') {
-            if (dotEl) {
-                dotEl.className = 'status-dot';
-                dotEl.style.background = '#22c55e'; // vert
-            }
-            if (textEl) textEl.textContent = 'Cloud (Aura)';
-            if (details) {
-                details.innerHTML = `
-                    <h3 class="text-sm font-semibold text-blue-300 mb-3 flex items-center gap-2">
-                        <i class="fas fa-cloud"></i> Base de données cloud
-                    </h3>
-                    <p class="text-slate-400 text-sm">
-                        Instance Neo4j Aura – haute disponibilité managée.<br>
-                        Le clustering distribué local n'est pas actif ici.
-                    </p>
-                    <p class="text-slate-500 text-xs mt-2">URI : ${data.current_uri}</p>
-                `;
-            }
-            // Masquer les boutons de basculement (inutiles en cloud)
-            const switchDiv = document.querySelector('.mt-4.p-3.bg-slate-800\\/50.rounded-lg');
-            if (switchDiv) switchDiv.style.display = 'none';
-            // Mettre à jour les indicateurs des nœuds 2 et 3 (les désactiver)
-            setNodeStatus('node2-status', false);
-            setNodeStatus('node3-status', false);
-        }
+    if (dotEl) {
+        dotEl.className = 'status-dot';
+        dotEl.style.background = '#22c55e';
+    }
+    if (textEl) textEl.textContent = 'Cloud (Aura)';
+    
+    // Masquer les trois boîtes des nœuds locaux
+    const nodesGrid = document.querySelector('.grid-cols-3.gap-4.mb-6');
+    if (nodesGrid) nodesGrid.style.display = 'none';
+    // Masquer les boutons de basculement
+    const switchDiv = document.querySelector('.mt-4.p-3.bg-slate-800\\/50.rounded-lg');
+    if (switchDiv) switchDiv.style.display = 'none';
+    
+    if (details) {
+        details.innerHTML = `
+            <h3 class="text-sm font-semibold text-blue-300 mb-3"><i class="fas fa-cloud"></i> Base de données cloud (Leader)</h3>
+            <p>Instance Neo4j Aura – haute disponibilité managée.</p>
+            <p class="text-green-400">Rôle : Leader (unique nœud cloud)</p>
+            <p class="text-xs text-slate-500">URI : ${data.current_uri}</p>
+        `;
+    }
+}
         // Mode local (Community)
         else if (data.status === 'custom') {
             if (dotEl) {
@@ -969,4 +967,14 @@ async function syncCluster() {
     showToast(data.message, 'success');
     // Option : recharger la page après quelques secondes
     setTimeout(() => location.reload(), 3000);
+}
+
+function toggleSidebarAdmin() {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) sidebar.classList.toggle('open');
+}
+
+
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
 }

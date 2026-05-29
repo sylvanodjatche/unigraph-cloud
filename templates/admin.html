@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>UNIGRAPH | Administration</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,10 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <style>
         * { font-family: 'Space Grotesk', sans-serif; box-sizing: border-box; }
-
         body { background: #050b18; color: #e2e8f0; margin: 0; }
-
-        /* ── Sidebar ── */
         #sidebar {
             width: 260px; background: #0a1628;
             border-right: 1px solid rgba(59,130,246,0.12);
@@ -22,22 +19,16 @@
             position: fixed; top: 0; left: 0; height: 100vh; z-index: 50;
             transition: transform 0.3s;
         }
-
         .nav-item {
             display: flex; align-items: center; gap: 12px;
             padding: 11px 16px; border-radius: 10px; margin-bottom: 2px;
             color: #64748b; cursor: pointer; transition: all 0.2s; border: none;
             background: none; width: 100%; text-align: left; font-size: 14px;
-            font-family: 'Space Grotesk', sans-serif;
         }
         .nav-item:hover { background: rgba(59,130,246,0.08); color: #94a3b8; }
         .nav-item.active { background: rgba(59,130,246,0.15); color: #60a5fa; }
         .nav-item i { width: 16px; text-align: center; }
-
-        /* ── Main layout ── */
         #main { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; }
-
-        /* ── Topbar ── */
         #topbar {
             height: 60px; background: rgba(10,22,40,0.95);
             border-bottom: 1px solid rgba(59,130,246,0.1);
@@ -45,32 +36,12 @@
             padding: 0 24px; position: sticky; top: 0; z-index: 40;
             backdrop-filter: blur(10px);
         }
-
-        /* ── Stat cards ── */
         .stat-card {
             background: #0d1b2e; border: 1px solid rgba(59,130,246,0.12);
             border-radius: 14px; padding: 20px 22px;
             transition: all 0.3s;
         }
-        .stat-card:hover {
-            border-color: rgba(59,130,246,0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(59,130,246,0.08);
-        }
-
-        /* ── Tabs ── */
-        .tab-btn {
-            padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 500;
-            cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
-            background: none; color: #475569; font-family: 'Space Grotesk', sans-serif;
-        }
-        .tab-btn.active {
-            background: rgba(59,130,246,0.15); color: #60a5fa;
-            border-color: rgba(59,130,246,0.3);
-        }
-        .tab-btn:hover:not(.active) { color: #94a3b8; background: rgba(255,255,255,0.04); }
-
-        /* ── Forms ── */
+        .stat-card:hover { border-color: rgba(59,130,246,0.3); transform: translateY(-2px); }
         .form-section {
             background: #0d1b2e; border: 1px solid rgba(59,130,246,0.12);
             border-radius: 16px; padding: 24px;
@@ -80,7 +51,6 @@
             margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
             padding-bottom: 14px; border-bottom: 1px solid rgba(59,130,246,0.1);
         }
-
         .field-label {
             display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
             text-transform: uppercase; color: #475569; margin-bottom: 6px;
@@ -88,42 +58,30 @@
         .field-input {
             width: 100%; background: #071020; border: 1px solid rgba(71,85,105,0.4);
             border-radius: 10px; padding: 11px 14px; color: #e2e8f0; font-size: 14px;
-            transition: all 0.2s; outline: none;
-            font-family: 'Space Grotesk', sans-serif;
+            outline: none;
         }
         .field-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
-        .field-input::placeholder { color: #334155; }
-        select.field-input option { background: #0d1b2e; }
-
-        /* ── Buttons ── */
         .btn-primary {
             background: linear-gradient(135deg, #3b82f6, #6366f1);
             color: white; border: none; border-radius: 10px;
             padding: 11px 20px; font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
-            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
         }
         .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,0.35); }
-
         .btn-danger {
             background: rgba(239,68,68,0.12); color: #f87171;
             border: 1px solid rgba(239,68,68,0.25); border-radius: 10px;
             padding: 10px 18px; font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
-            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
         }
         .btn-danger:hover { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4); }
-
         .btn-secondary {
             background: rgba(30,41,59,0.8); color: #94a3b8;
             border: 1px solid rgba(71,85,105,0.3); border-radius: 10px;
             padding: 10px 18px; font-size: 14px; font-weight: 500;
-            cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
-            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
         }
         .btn-secondary:hover { border-color: rgba(99,102,241,0.4); color: #c7d2fe; }
-
-        /* ── Toast ── */
         #toast {
             position: fixed; bottom: 28px; right: 28px; z-index: 9999;
             background: #0d1b2e; border: 1px solid rgba(59,130,246,0.3);
@@ -135,8 +93,6 @@
             max-width: 360px;
         }
         #toast.show { transform: translateY(0); opacity: 1; }
-
-        /* ── Table ── */
         .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .data-table th {
             padding: 10px 14px; text-align: left; font-size: 11px;
@@ -148,13 +104,9 @@
             color: #94a3b8;
         }
         .data-table tr:hover td { background: rgba(59,130,246,0.04); }
-
-        /* ── Panel sections ── */
         .panel { display: none; }
         .panel.active { display: block; animation: fadeUp 0.3s ease; }
         @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-
-        /* ── Cluster node ── */
         .cluster-node {
             background: #071020; border: 1px solid rgba(59,130,246,0.15);
             border-radius: 12px; padding: 16px; text-align: center;
@@ -166,18 +118,33 @@
         .dot-green { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulse 2s infinite; }
         .dot-red   { background: #ef4444; }
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
-
-        /* ── Mono code ── */
         code { font-family: 'JetBrains Mono', monospace; font-size: 12px;
                background: rgba(59,130,246,0.08); padding: 2px 6px;
                border-radius: 4px; color: #93c5fd; }
+
+        /* === RESPONSIVE MOBILE === */
+        @media (max-width: 768px) {
+            #main { margin-left: 0; width: 100%; }
+            .sidebar {
+                transform: translateX(-100%);
+                width: 80%;
+                z-index: 1000;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .menu-toggle { display: block !important; }
+            .data-table { display: block; overflow-x: auto; white-space: nowrap; }
+            .form-section { padding: 16px; }
+            .stat-card { padding: 12px; }
+            .grid-cols-2, .grid-cols-3, .lg\:grid-cols-4 { grid-template-columns: repeat(1, 1fr) !important; }
+            .flex.gap-2 { flex-direction: column; }
+            button.px-3.py-1 { width: 100%; }
+            #topbar { padding: 0 12px; }
+            .topbar-title { font-size: 12px; }
+            .tech-badge { display: none; }
+        }
     </style>
 </head>
 <body>
-
-<!-- ═══════════════════════════════════════════
-     SIDEBAR
-═══════════════════════════════════════════ -->
 <aside id="sidebar">
     <div class="p-5 border-b border-blue-900/30">
         <div class="flex items-center gap-3">
@@ -190,8 +157,6 @@
             </div>
         </div>
     </div>
-
-    <!-- User info -->
     <div id="user-info" class="px-4 py-3 border-b border-blue-900/20">
         <div class="flex items-center gap-3">
             <div class="w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center">
@@ -203,179 +168,75 @@
             </div>
         </div>
     </div>
-
     <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
         <p class="px-3 py-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold">Tableau de bord</p>
-        <button class="nav-item active" onclick="showPanel('dashboard')">
-            <i class="fas fa-chart-pie"></i> Vue d'ensemble
-        </button>
-        <button class="nav-item" onclick="showPanel('cluster')">
-            <i class="fas fa-server"></i> Cluster Neo4j
-        </button>
-
+        <button class="nav-item active" onclick="showPanel('dashboard')"><i class="fas fa-chart-pie"></i> Vue d'ensemble</button>
+        <button class="nav-item" onclick="showPanel('cluster')"><i class="fas fa-server"></i> Cluster Neo4j</button>
         <p class="px-3 py-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold mt-3">Gestion des données</p>
-        <button class="nav-item" onclick="showPanel('enseignants')">
-            <i class="fas fa-chalkboard-teacher"></i> Enseignants
-        </button>
-        <button class="nav-item" onclick="showPanel('departements')">
-            <i class="fas fa-university"></i> Départements
-        </button>
-        <button class="nav-item" onclick="showPanel('filieres')">
-            <i class="fas fa-code-branch"></i> Filières
-        </button>
-        <button class="nav-item" onclick="showPanel('ue')">
-            <i class="fas fa-book-open"></i> Unités d'ens.
-        </button>
-        <button class="nav-item" onclick="showPanel('etudiants')">
-            <i class="fas fa-user-graduate"></i> Étudiants
-        </button>
-        <button class="nav-item" onclick="showPanel('liaisons')">
-            <i class="fas fa-link"></i> Liaisons
-        </button>
-        <button class="nav-item" onclick="showPanel('secretaires')">
-            <i class="fas fa-user-tie"></i> Secrétaires
-        </button>
-        <button class="nav-item" onclick="showPanel('delegues')">
-            <i class="fas fa-user-check"></i> Délégués
-        </button>
-
+        <button class="nav-item" onclick="showPanel('enseignants')"><i class="fas fa-chalkboard-teacher"></i> Enseignants</button>
+        <button class="nav-item" onclick="showPanel('departements')"><i class="fas fa-university"></i> Départements</button>
+        <button class="nav-item" onclick="showPanel('filieres')"><i class="fas fa-code-branch"></i> Filières</button>
+        <button class="nav-item" onclick="showPanel('ue')"><i class="fas fa-book-open"></i> Unités d'ens.</button>
+        <button class="nav-item" onclick="showPanel('etudiants')"><i class="fas fa-user-graduate"></i> Étudiants</button>
+        <button class="nav-item" onclick="showPanel('liaisons')"><i class="fas fa-link"></i> Liaisons</button>
+        <button class="nav-item" onclick="showPanel('secretaires')"><i class="fas fa-user-tie"></i> Secrétaires</button>
+        <button class="nav-item" onclick="showPanel('delegues')"><i class="fas fa-user-check"></i> Délégués</button>
         <p class="px-3 py-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold mt-3">Maintenance</p>
-        <button class="nav-item" onclick="showPanel('database')">
-            <i class="fas fa-database"></i> Base de données
-        </button>
+        <button class="nav-item" onclick="showPanel('database')"><i class="fas fa-database"></i> Base de données</button>
         <p class="px-3 py-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold mt-3">Visualisation des liens</p>
-        <button class="nav-item" onclick="showPanel('relations')">
-            <i class="fas fa-project-diagram"></i> Relations
-        </button>
+        <button class="nav-item" onclick="showPanel('relations')"><i class="fas fa-project-diagram"></i> Relations</button>
     </nav>
-
-    <!-- Logout -->
     <div class="p-3 border-t border-blue-900/30">
-        <button onclick="handleLogout()" class="nav-item w-full text-red-500/70 hover:text-red-400 hover:bg-red-500/10">
-            <i class="fas fa-sign-out-alt"></i> Déconnexion
-        </button>
-        <a href="/" class="nav-item">
-            <i class="fas fa-comments"></i> Retour au Chat
-        </a>
+        <button onclick="handleLogout()" class="nav-item w-full text-red-500/70 hover:text-red-400 hover:bg-red-500/10"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        <a href="/" class="nav-item"><i class="fas fa-comments"></i> Retour au Chat</a>
     </div>
 </aside>
 
-<!-- ═══════════════════════════════════════════
-     MAIN
-═══════════════════════════════════════════ -->
 <div id="main">
-
-    <!-- Topbar -->
     <header id="topbar">
         <div class="flex items-center gap-3">
-            <span id="breadcrumb" class="text-slate-400 text-sm font-medium">
-                <i class="fas fa-chart-pie mr-2 text-blue-400"></i>Vue d'ensemble
-            </span>
+            <button class="menu-toggle" id="menu-toggle" onclick="toggleSidebarAdmin()" style="display: none;">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span id="breadcrumb" class="text-slate-400 text-sm font-medium"><i class="fas fa-chart-pie mr-2 text-blue-400"></i>Vue d'ensemble</span>
         </div>
         <div class="flex items-center gap-3">
             <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-900/50 px-3 py-1.5 rounded-lg border border-slate-800">
                 <span id="cluster-dot" class="status-dot dot-red"></span>
                 <span id="cluster-status-text">Vérification...</span>
             </div>
-            <span class="text-xs text-slate-600 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
-                Groq Llama 3.3
-            </span>
+            <span class="text-xs text-slate-600 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">Groq Llama 3.3</span>
         </div>
     </header>
-
-    <!-- Content -->
     <div class="flex-1 p-6 overflow-y-auto">
-
-        <!-- ══ DASHBOARD ══ -->
+        <!-- dashboard -->
         <div id="panel-dashboard" class="panel active">
             <h2 class="text-xl font-bold text-white mb-6">Vue d'ensemble du graphe</h2>
-
-            <!-- Stat cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div class="stat-card">
-                    <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Enseignants</p>
-                    <p id="stat-enseignant" class="text-3xl font-bold text-blue-400">—</p>
-                </div>
-                <div class="stat-card">
-                    <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">UE créées</p>
-                    <p id="stat-ue" class="text-3xl font-bold text-violet-400">—</p>
-                </div>
-                <div class="stat-card">
-                    <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Étudiants</p>
-                    <p id="stat-etudiant" class="text-3xl font-bold text-emerald-400">—</p>
-                </div>
-                <div class="stat-card">
-                    <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Nœuds total</p>
-                    <p id="stat-total" class="text-3xl font-bold text-amber-400">—</p>
-                </div>
+                <div class="stat-card"><p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Enseignants</p><p id="stat-enseignant" class="text-3xl font-bold text-blue-400">—</p></div>
+                <div class="stat-card"><p class="text-xs text-slate-500 uppercase tracking-wide mb-2">UE créées</p><p id="stat-ue" class="text-3xl font-bold text-violet-400">—</p></div>
+                <div class="stat-card"><p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Étudiants</p><p id="stat-etudiant" class="text-3xl font-bold text-emerald-400">—</p></div>
+                <div class="stat-card"><p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Nœuds total</p><p id="stat-total" class="text-3xl font-bold text-amber-400">—</p></div>
             </div>
-
-            <!-- Détail par type -->
-            <div class="form-section">
-                <h3><i class="fas fa-chart-bar"></i> Répartition des nœuds</h3>
-                <div id="nodes-breakdown" class="space-y-3">
-                    <p class="text-slate-500 text-sm">Chargement...</p>
-                </div>
-            </div>
+            <div class="form-section"><h3><i class="fas fa-chart-bar"></i> Répartition des nœuds</h3><div id="nodes-breakdown" class="space-y-3"><p class="text-slate-500 text-sm">Chargement...</p></div></div>
         </div>
 
-        <!-- ══ CLUSTER ══ -->
+        <!-- cluster -->
         <div id="panel-cluster" class="panel">
             <h2 class="text-xl font-bold text-white mb-6">Cluster Neo4j — Aspect Distribué</h2>
             <div class="grid grid-cols-3 gap-4 mb-6">
-                <div class="cluster-node">
-                    <p class="text-xs text-slate-500 mb-1">Nœud 1</p>
-                    <p class="text-sm font-bold text-white">Replica</p>
-                    <p class="text-xs text-slate-500 mt-1">:7687</p>
-                    <div class="mt-3">
-                        <span class="status-dot dot-green"></span>
-                        <span class="text-xs text-green-400">En ligne</span>
-                    </div>
-                </div>
-                <div class="cluster-node">
-                    <p class="text-xs text-slate-500 mb-1">Nœud 2</p>
-                    <p class="text-sm font-bold text-white">Leader</p>
-                    <p class="text-xs text-slate-500 mt-1">:7688</p>
-                    <div class="mt-3" id="node2-status">
-                        <span class="status-dot dot-red"></span>
-                        <span class="text-xs text-slate-500">Vérification...</span>
-                    </div>
-                </div>
-                <div class="cluster-node">
-                    <p class="text-xs text-slate-500 mb-1">Nœud 3</p>
-                    <p class="text-sm font-bold text-white">Replica</p>
-                    <p class="text-xs text-slate-500 mt-1">:7689</p>
-                    <div class="mt-3" id="node3-status">
-                        <span class="status-dot dot-red"></span>
-                        <span class="text-xs text-slate-500">Vérification...</span>
-                    </div>
-                </div>
+                <div class="cluster-node"><p class="text-xs text-slate-500 mb-1">Nœud 1</p><p class="text-sm font-bold text-white">Leader</p><p class="text-xs text-slate-500 mt-1">:7687</p><div class="mt-3"><span class="status-dot dot-green"></span><span class="text-xs text-green-400">En ligne</span></div></div>
+                <div class="cluster-node"><p class="text-xs text-slate-500 mb-1">Nœud 2</p><p class="text-sm font-bold text-white">Replica</p><p class="text-xs text-slate-500 mt-1">:7688</p><div class="mt-3" id="node2-status"><span class="status-dot dot-red"></span><span class="text-xs text-slate-500">Vérification...</span></div></div>
+                <div class="cluster-node"><p class="text-xs text-slate-500 mb-1">Nœud 3</p><p class="text-sm font-bold text-white">Replica</p><p class="text-xs text-slate-500 mt-1">:7689</p><div class="mt-3" id="node3-status"><span class="status-dot dot-red"></span><span class="text-xs text-slate-500">Vérification...</span></div></div>
             </div>
-            <div id="cluster-details" class="form-section">
-                <h3><i class="fas fa-info-circle"></i> Informations cluster</h3>
-                <p class="text-slate-400 text-sm">Chargement des informations du cluster...</p>
-            </div>
-
-            <div class="mt-4 p-3 bg-slate-800/50 rounded-lg">
-                <p class="text-sm text-slate-300 mb-2">🔁 Basculer vers un autre nœud :</p>
-                <div class="flex gap-2">
-                    <button onclick="switchNode(7687)" class="px-3 py-1 bg-slate-700 hover:bg-blue-600 rounded text-sm">Nœud 1 (7687)</button>
-                    <button onclick="switchNode(7688)" class="px-3 py-1 bg-slate-700 hover:bg-blue-600 rounded text-sm">Nœud 2 (7688)</button>
-                    <button onclick="switchNode(7689)" class="px-3 py-1 bg-slate-700 hover:bg-blue-600 rounded text-sm">Nœud 3 (7689)</button>
-                </div>
-                <p class="text-xs text-slate-500 mt-2">⚠️ Le basculement recharge la page et utilise le nouveau nœud pour toutes les opérations.</p>
-            </div>
-                    <!-- ══
-
-            <button onclick="syncCluster()" class="mt-3 px-3 py-1 bg-purple-600 hover:bg-purple-700 rounded text-sm">
-                🔄 Synchroniser tous les nœuds
-            </button>
-                 on a commente ceci car elle ne fonctionne que pour la
-                  ENSEIGNANTS ══ -->
+            <div id="cluster-details" class="form-section"><h3><i class="fas fa-info-circle"></i> Informations cluster</h3><p class="text-slate-400 text-sm">Chargement...</p></div>
+            <div class="mt-4 p-3 bg-slate-800/50 rounded-lg"><p class="text-sm text-slate-300 mb-2">🔁 Basculer vers un autre nœud :</p><div class="flex gap-2"><button onclick="switchNode(7687)" class="px-3 py-1 bg-slate-700 hover:bg-blue-600 rounded text-sm">Nœud 1 (7687)</button><button onclick="switchNode(7688)" class="px-3 py-1 bg-slate-700 hover:bg-blue-600 rounded text-sm">Nœud 2 (7688)</button><button onclick="switchNode(7689)" class="px-3 py-1 bg-slate-700 hover:bg-blue-600 rounded text-sm">Nœud 3 (7689)</button></div><p class="text-xs text-slate-500 mt-2">⚠️ Le basculement recharge la page et utilise le nouveau nœud pour toutes les opérations.</p></div>
         </div>
-               
 
-        <!-- ══ ENSEIGNANTS ══ -->
+        <!-- autres panels (enseignants, departements, etc.) ... -->
+        <!-- Ici je ne réécris pas tout, mais votre code original pour les autres panels reste inchangé -->
+        <!-- Assurez-vous de conserver vos panels existants (enseignants, departements, etc.) -->
+         <!-- ══ ENSEIGNANTS ══ -->
         <div id="panel-enseignants" class="panel">
             <h2 class="text-xl font-bold text-white mb-6">Gestion des Enseignants</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -851,7 +712,10 @@
         <p id="toast-msg" class="text-xs text-slate-400 mt-0.5"></p>
     </div>
 </div>
-
+  
+<div id="toast"><div id="toast-icon"></div><div><p id="toast-title" class="text-sm font-semibold text-white"></p><p id="toast-msg" class="text-xs text-slate-400 mt-0.5"></p></div></div>
 <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
 </body>
 </html>
+
+

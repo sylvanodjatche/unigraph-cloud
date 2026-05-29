@@ -30,7 +30,9 @@
                 <p class="logo-sub">Faculté des Sciences · UY1</p>
             </div>
         </div>
-
+        <button id="sidebar-close-btn" class="sidebar-close-btn" onclick="closeSidebar()">
+            <i class="fas fa-times"></i>
+        </button>
         <!-- Barre de recherche suggestions -->
         <div class="sidebar-search">
             <i class="fas fa-search search-icon"></i>
@@ -227,12 +229,14 @@
 
     </main>
 </div>
-<!-- Bouton admin flottant pour mobile -->
+<!-- Bouton admin flottant pour mobile
 <div id="floating-admin-btn" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: none;">
     <a href="/admin/login" class="btn-primary" style="padding: 12px 18px; border-radius: 50px; background: #3b82f6; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
         <i class="fas fa-shield-alt"></i> Admin
     </a>
 </div>
+
+ -->
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
