@@ -15,14 +15,7 @@ const welcomeScreen = document.getElementById('welcome-screen');
 let network       = null;
 let isAsking      = false;
 
-// ─────────────────────────────────────────────
-//  Init
-// ─────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-    loadStats();
-    checkUserSession();
-    setupSidebarSearch();
-});
+
 
 // ─────────────────────────────────────────────
 //  Stats rapides (sidebar)
@@ -427,40 +420,33 @@ async function logout() {
     } catch (_) {}
 }
 
-// ─────────────────────────────────────────────
-//  Fermeture de la sidebar sur mobile (ajouté)
-// ─────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', function() {
-    const sidebar = document.getElementById('sidebar');
-    const menuToggle = document.getElementById('menu-toggle');
-    if (!sidebar || !menuToggle) return;
-
-    // Fermer la sidebar en cliquant à l'extérieur
-    document.addEventListener('click', function(event) {
-        if (sidebar.classList.contains('open') && 
-            !sidebar.contains(event.target) && 
-            event.target !== menuToggle && 
-            !menuToggle.contains(event.target)) {
-            sidebar.classList.remove('open');
+// Gestion du bouton admin flottant
+async function checkAdminAndShowFloatingButton() {
+    try {
+        const res = await fetch('/api/is_admin', { credentials: 'include' });
+        const data = await res.json();
+        const floatingBtn = document.getElementById('floating-admin-btn');
+        if (floatingBtn) {
+            const link = floatingBtn.querySelector('a');
+            if (data.is_admin === true) {
+                link.href = '/admin';
+                link.innerHTML = '<i class="fas fa-shield-alt"></i> Admin';
+                floatingBtn.style.display = 'block';
+            } else {
+                link.href = '/admin/login';
+                link.innerHTML = '<i class="fas fa-sign-in-alt"></i> Connexion';
+                floatingBtn.style.display = 'block';
+            }
         }
-    });
-
-    // Ajouter un bouton de fermeture (croix) dans la sidebar
-    if (!document.getElementById('sidebar-close-btn')) {
-        const closeBtn = document.createElement('button');
-        closeBtn.id = 'sidebar-close-btn';
-        closeBtn.innerHTML = '<i class="fas fa-times"></i>';
-        closeBtn.className = 'sidebar-close-btn';
-        closeBtn.style.position = 'absolute';
-        closeBtn.style.top = '15px';
-        closeBtn.style.right = '15px';
-        closeBtn.style.background = 'none';
-        closeBtn.style.border = 'none';
-        closeBtn.style.color = '#94a3b8';
-        closeBtn.style.fontSize = '20px';
-        closeBtn.style.cursor = 'pointer';
-        closeBtn.style.zIndex = '100';
-        closeBtn.onclick = () => sidebar.classList.remove('open');
-        sidebar.appendChild(closeBtn);
+    } catch (err) {
+        console.log("Erreur vérification admin flottant", err);
     }
+}
+
+// Appeler cette fonction dans DOMContentLoaded (ajouter la ligne)
+document.addEventListener('DOMContentLoaded', () => {
+    loadStats();
+    checkAdminAndShowLink();
+    checkAdminAndShowFloatingButton();   // ← nouveau
+    setupSidebarSearch();
 });

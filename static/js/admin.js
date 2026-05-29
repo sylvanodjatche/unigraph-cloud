@@ -157,15 +157,40 @@ async function loadClusterInfo() {
         const textEl  = document.getElementById('cluster-status-text');
         const details = document.getElementById('cluster-details');
 
-        // Nouveau format retourné par la route modifiée
-        if (data.status === 'custom') {
+        // Mode cloud (Neo4j Aura)
+        if (data.status === 'cloud') {
+            if (dotEl) {
+                dotEl.className = 'status-dot';
+                dotEl.style.background = '#22c55e'; // vert
+            }
+            if (textEl) textEl.textContent = 'Cloud (Aura)';
+            if (details) {
+                details.innerHTML = `
+                    <h3 class="text-sm font-semibold text-blue-300 mb-3 flex items-center gap-2">
+                        <i class="fas fa-cloud"></i> Base de données cloud
+                    </h3>
+                    <p class="text-slate-400 text-sm">
+                        Instance Neo4j Aura – haute disponibilité managée.<br>
+                        Le clustering distribué local n'est pas actif ici.
+                    </p>
+                    <p class="text-slate-500 text-xs mt-2">URI : ${data.current_uri}</p>
+                `;
+            }
+            // Masquer les boutons de basculement (inutiles en cloud)
+            const switchDiv = document.querySelector('.mt-4.p-3.bg-slate-800\\/50.rounded-lg');
+            if (switchDiv) switchDiv.style.display = 'none';
+            // Mettre à jour les indicateurs des nœuds 2 et 3 (les désactiver)
+            setNodeStatus('node2-status', false);
+            setNodeStatus('node3-status', false);
+        }
+        // Mode local (Community)
+        else if (data.status === 'custom') {
             if (dotEl) {
                 dotEl.className = 'status-dot';
                 dotEl.style.background = '#fbbf24'; // orange pour mode manuel
             }
             if (textEl) textEl.textContent = 'Mode manuel (Community)';
 
-            // Construire l'affichage des trois nœuds
             let nodesHtml = `
                 <h3 class="text-sm font-semibold text-blue-300 mb-3 flex items-center gap-2">
                     <i class="fas fa-info-circle"></i> État des nœuds
@@ -181,7 +206,6 @@ async function loadClusterInfo() {
                 const role = isCurrent ? 'Connecté (actif)' : (node.status === 'online' ? 'En attente' : '—');
                 const statusClass = node.status === 'online' ? 'dot-green' : 'dot-red';
                 const statusText = node.status === 'online' ? 'En ligne' : 'Hors ligne';
-                // Point coloré pour le rôle actif
                 const roleIndicator = isCurrent ? '<span class="inline-block w-2 h-2 rounded-full mr-1" style="background-color: #ea3114;"></span>' : '';
                 nodesHtml += `
                     <tr>
@@ -199,14 +223,14 @@ async function loadClusterInfo() {
             `;
             if (details) details.innerHTML = nodesHtml;
 
-            // Mettre à jour les indicateurs spécifiques des nœuds 2 et 3
             const node2Port = 7688;
             const node3Port = 7689;
             const node2 = data.nodes.find(n => n.port === node2Port);
             const node3 = data.nodes.find(n => n.port === node3Port);
             setNodeStatus('node2-status', node2 ? node2.status === 'online' : false);
             setNodeStatus('node3-status', node3 ? node3.status === 'online' : false);
-        } else {
+        }
+        else {
             // Fallback pour l'ancien format ou erreur
             if (dotEl) {
                 dotEl.className = 'status-dot';

@@ -517,33 +517,42 @@ def admin_stats():
 @admin_required
 def cluster_health():
     import re
+    current_uri = os.getenv("NEO4J_URI", "")
+    
+    # Détection du mode cloud (Neo4j Aura)
+    if current_uri.startswith("neo4j+s://"):
+        # Mode cloud : un seul nœud virtuel
+        nodes_status = [{
+            "port": "cloud",
+            "status": "online",
+            "uri": current_uri,
+            "label": "Neo4j Aura (cluster managé)"
+        }]
+        return jsonify({
+            "status": "cloud",
+            "nodes": nodes_status,
+            "current_uri": current_uri,
+            "current_port": "cloud",
+            "message": "Base de données cloud Neo4j Aura (haute disponibilité managée). Le clustering distribué local n'est pas actif ici."
+        })
+    
+    # Sinon, mode local (Community ou Enterprise avec bolt)
     ports = [7687, 7688, 7689]
     nodes_status = []
     username = os.getenv("NEO4J_USERNAME")
     password = os.getenv("NEO4J_PASSWORD")
-
     for port in ports:
         uri = f"bolt://localhost:{port}"
         try:
-            # Connexion rapide avec timeout pour ne pas bloquer
-            driver = GraphDatabase.driver(
-                uri,
-                auth=(username, password),
-                max_connection_lifetime=1,
-                connection_timeout=2
-            )
+            driver = GraphDatabase.driver(uri, auth=(username, password), max_connection_lifetime=1, connection_timeout=2)
             with driver.session() as session:
                 session.run("RETURN 1")
             nodes_status.append({"port": port, "status": "online"})
             driver.close()
-        except Exception as e:
-            nodes_status.append({"port": port, "status": "offline", "error": str(e)})
-
-    # Récupérer l'URI actuelle de l'application (depuis .env)
-    current_uri = os.getenv("NEO4J_URI", "")
+        except Exception:
+            nodes_status.append({"port": port, "status": "offline"})
     match = re.search(r':(\d+)', current_uri)
     current_port = int(match.group(1)) if match else None
-
     return jsonify({
         "status": "custom",
         "nodes": nodes_status,
