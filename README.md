@@ -355,7 +355,7 @@ It received the **highest group score** in the cohort, recognized for being the 
 
 ## License
 
-This project is distributed for **educational purposes only**. All institutional data (professor names, student information) has been used with the authorization of the Department of Computer Science of the University of Yaoundé I.
+This project is distributed for **educational purposes only**. All institutional data (Dr Tapamo Hypolite, student information) has been used with the authorization of the Department of Computer Science of the University of Yaoundé I.
 
 ---
 
