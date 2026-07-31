@@ -63,7 +63,11 @@ UNIGRAPH is organized into **four decoupled layers**, ensuring modularity, indep
 │  (Docker, local demo) │          │  · Response formulation    │
 └───────────────────────┘          └───────────────────────────┘
 ```
+### System Architecture Diagram
 
+![UNIGRAPH System Architecture](docs/architecture_systeme.png)
+
+*Full system architecture: Presentation Layer → Application Layer (Flask + GraphRAG Engine) → Knowledge Layer (Neo4j) + AI Service (Groq / Llama 3)*
 ### Knowledge Graph Schema
 
 The Neo4j graph models the complete academic ecosystem of the Department of Computer Science:
@@ -91,6 +95,12 @@ The Neo4j graph models the complete academic ecosystem of the Department of Comp
 | `Etudiant`    | `matricule`, `nom`, `prenom`, `sexe`, `date_naissance` | Student (100 real M1 entries)           |
 | `Secretaire`  | `nom`, `prenom`, `email`                              | Department secretary                     |
 
+
+### Knowledge Graph Schema Diagram
+
+![UNIGRAPH Knowledge Graph Schema](docs/architecture_bd.png)
+
+*Complete Neo4j graph schema: 9 node types and all typed relationships modeling the academic ecosystem of the Department of Computer Science, University of Yaoundé I.*
 ### GraphRAG Pipeline
 
 Every student query flows through a deterministic 5-stage pipeline:
