@@ -11,7 +11,7 @@
 
 > **UNIGRAPH** (*University Knowledge Graph*) is a production-ready, AI-powered academic assistant that combines a **Neo4j Knowledge Graph** with a **Large Language Model (Groq / Llama 3)** to deliver precise, hallucination-free answers to students of the Faculty of Science at the University of Yaoundé I. Built on the **GraphRAG** paradigm, it replaces probabilistic LLM guessing with deterministic, graph-traversal-based fact retrieval.
 
-[Live Demo](https://unigraph-cloud.onrender.com) · [Report (PDF)](./docs/RAPPORT.pdf) · [Presentation (PDF)](./docs/PRESENTATION.pdf) · [Architecture](#architecture)
+[Live Demo](https://unigraph-cloud.onrender.com) · [Architecture](#architecture)· [Data Base](docs/architecture_bd.png) 
 
 </div>
 
@@ -173,15 +173,15 @@ To demonstrate distributed database principles, a local **3-node Neo4j cluster**
 ## Features
 
 ### For Students (Public)
-- 💬 **AI Chatbot** — Ask any question about courses, professors, departments, or study programs in natural French.
-- 🔗 **Graph Visualization** — Interactive view of the entire knowledge graph; click any node to explore its direct neighbors.
-- 📊 **System Statistics** — Real-time node and relationship counts across all graph entities.
+-  **AI Chatbot** — Ask any question about courses, professors, departments, or study programs in natural French.
+-  **Graph Visualization** — Interactive view of the entire knowledge graph; click any node to explore its direct neighbors.
+-  **System Statistics** — Real-time node and relationship counts across all graph entities.
 
 ### For Administrators (Protected)
-- 🔐 **Secure Login** — JWT-authenticated access via email/password or Google OAuth2.
-- ✏️ **Full CRUD** — Add, edit, or remove professors, courses (UE), students, departments, specializations, and secretaries directly from the browser.
-- 📈 **Admin Dashboard** — Query logs, system health, Neo4j cluster status.
-- 🧹 **Data Management** — One-click database reset or seed with demonstration data.
+-  **Secure Login** — JWT-authenticated access via email/password or Google OAuth2.
+-  **Full CRUD** — Add, edit, or remove professors, courses (UE), students, departments, specializations, and secretaries directly from the browser.
+-  **Admin Dashboard** — Query logs, system health, Neo4j cluster status.
+-  **Data Management** — One-click database reset or seed with demonstration data.
 
 ---
 
